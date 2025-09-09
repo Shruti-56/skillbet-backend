@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Users, Clock, Zap } from "lucide-react";
+import { JoinCompetitionModal } from "@/components/JoinCompetitionModal";
+import { useState } from "react";
 
 interface GameCardProps {
   id: string;
@@ -28,6 +30,19 @@ export const GameCard = ({
   difficulty,
   onJoin,
 }: GameCardProps) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  const competition = {
+    id,
+    title,
+    type,
+    entryFee,
+    prizePool,
+    playersJoined,
+    maxPlayers,
+    timeRemaining: timeRemaining || "Starting soon",
+    difficulty,
+  };
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
       case "Easy":
@@ -120,7 +135,7 @@ export const GameCard = ({
         </div>
 
         <Button
-          onClick={() => onJoin(id)}
+          onClick={() => setIsModalOpen(true)}
           disabled={isFull}
           className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground font-semibold"
           size="lg"
@@ -128,6 +143,12 @@ export const GameCard = ({
           {isFull ? "Competition Full" : `Join for ${entryFee} AVAX`}
         </Button>
       </CardContent>
+      
+      <JoinCompetitionModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        competition={competition}
+      />
     </Card>
   );
 };
