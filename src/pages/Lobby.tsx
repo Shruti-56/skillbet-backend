@@ -27,7 +27,7 @@ const Lobby = () => {
     },
     {
       id: "2", 
-      title: "Algorithm Challenge",
+      title: "Algorithm Challenge - Two Sum",
       type: "Code" as const,
       entryFee: 1.0,
       prizePool: 12.0,
@@ -38,7 +38,7 @@ const Lobby = () => {
     },
     {
       id: "3",
-      title: "Logic Puzzle Sprint",
+      title: "Sliding Puzzle Challenge",
       type: "Puzzle" as const,
       entryFee: 0.2,
       prizePool: 2.8,
@@ -60,7 +60,7 @@ const Lobby = () => {
     },
     {
       id: "5",
-      title: "Data Structures Race",
+      title: "Binary Search Trees",
       type: "Code" as const,
       entryFee: 0.3,
       prizePool: 3.6,
@@ -68,6 +68,17 @@ const Lobby = () => {
       maxPlayers: 25,
       timeRemaining: "1m 55s",
       difficulty: "Medium" as const,
+    },
+    {
+      id: "6",
+      title: "Pattern Matching Puzzle",
+      type: "Puzzle" as const,
+      entryFee: 0.1,
+      prizePool: 1.2,
+      playersJoined: 5,
+      maxPlayers: 8,
+      timeRemaining: "15m 10s",
+      difficulty: "Easy" as const,
     },
   ];
 
