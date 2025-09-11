@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { GameCard } from "@/components/GameCard";
 import { Navbar } from "@/components/Navbar";
+import CreateCompetitionModal from "@/components/CreateCompetitionModal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, Filter, Plus } from "lucide-react";
+import { ArrowLeft, Search, Filter } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Lobby = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("All");
-
-  // Mock data for competitions
-  const competitions = [
+  const [competitions, setCompetitions] = useState([
     {
       id: "1",
       title: "JavaScript Mastery Quiz",
@@ -80,7 +79,7 @@ const Lobby = () => {
       timeRemaining: "15m 10s",
       difficulty: "Easy" as const,
     },
-  ];
+  ]);
 
   const filters = ["All", "Quiz", "Code", "Puzzle", "Easy", "Medium", "Hard"];
 
@@ -95,6 +94,10 @@ const Lobby = () => {
   const handleJoinGame = (gameId: string) => {
     // Navigate to game interface (to be implemented)
     navigate(`/game/${gameId}`);
+  };
+
+  const handleCompetitionCreated = (newCompetition: any) => {
+    setCompetitions(prev => [newCompetition, ...prev]);
   };
 
   return (
@@ -151,10 +154,7 @@ const Lobby = () => {
 
           {/* Quick Actions */}
           <div className="flex gap-4 mb-8">
-            <Button className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90">
-              <Plus className="h-4 w-4 mr-2" />
-              Create Competition
-            </Button>
+            <CreateCompetitionModal onCompetitionCreated={handleCompetitionCreated} />
             <Button variant="outline" className="border-accent text-accent hover:bg-accent/10">
               <Filter className="h-4 w-4 mr-2" />
               Advanced Filters
